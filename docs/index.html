@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCA Autopilot — Reactive Omni Buildathon</title>
+<meta name="description" content="Dollar-cost averaging vault driven by Reactive Network: two live buys on Sepolia and a 1.9 s Base Sepolia round trip.">
+<meta property="og:title" content="DCA Autopilot — Reactive Omni Buildathon">
+<meta property="og:description" content="Set It and Forget It + Every Second Counts, from one codebase.">
+<meta property="og:image" content="screenshot.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0b0f14; color:#e8eef7; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 30px; line-height:1.2; margin: 0 0 8px; }
+  .sub { color:#8fa3bd; margin: 0 0 24px; }
+  video { width:100%; border-radius:12px; border:1px solid #22303f; background:#000; display:block; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+  .card { flex:1 1 220px; border:1px solid #22303f; border-radius:10px; padding:14px 16px; background:#101822; }
+  .card b { display:block; font-size:22px; color:#4ade80; }
+  .card span { color:#8fa3bd; font-size:14px; }
+  a { color:#7dd3fc; }
+  h2 { font-size:19px; margin:32px 0 10px; }
+  ul { margin:0; padding-left:20px; color:#c3d0e0; }
+  code { background:#111b25; border:1px solid #22303f; border-radius:5px; padding:1px 5px; font-size:14px; }
+  footer { margin-top:36px; color:#6b7f96; font-size:14px; border-top:1px solid #1b2733; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DCA Autopilot</h1>
+  <p class="sub">Reactive Omni Buildathon · one codebase, two tracks: <b>51867 Set It and Forget It</b> and <b>51919 Every Second Counts</b>.</p>
+
+  <video controls preload="metadata" poster="screenshot.png">
+    <source src="dca_demo_voiced.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="dca_demo_voiced.mp4">Download it</a>.
+  </video>
+
+  <div class="row">
+    <div class="card"><b>1.94 s / 1.82 s</b><span>Sepolia trigger → Lasna callback → buy, measured on-chain</span></div>
+    <div class="card"><b>2 live buys</b><span>0.01 WETH at $1,910 and $1,800, executed by the reactive contract</span></div>
+    <div class="card"><b>0 manual steps</b><span>The vault schedules itself; nobody clicks "buy"</span></div>
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>A DCA vault on Ethereum Sepolia is funded once and then never touched by a human.</li>
+    <li>A Reactive Network contract subscribes to the vault's events, checks the schedule and the price, and calls back.</li>
+    <li>Each callback executes one buy, writes the fill and emits an auditable receipt.</li>
+  </ul>
+
+  <h2>Verify in 60 seconds</h2>
+  <ul>
+    <li>Latency evidence: <code>docs/LATENCY_BASE_SEPOLIA.md</code> with the exact tick → callback → buy hashes.</li>
+    <li>Rules coverage: <code>docs/RULES_VERIFICATION.md</code> maps every track requirement to a file or tx.</li>
+    <li>Local replay: <code>docs/local-demo-output.txt</code> and <code>docs/test-output.txt</code>.</li>
+  </ul>
+
+  <footer>
+    <a href="https://github.com/matrixneoaiagent/dca-autopilot">Source on GitHub</a> · MIT ·
+    <a href="dca_latency_voiced.mp4">56 s latency cut</a>
+  </footer>
+</main>
+</body>
+</html>
